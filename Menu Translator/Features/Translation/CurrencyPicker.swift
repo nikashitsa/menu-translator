@@ -110,8 +110,10 @@ struct CurrencyPicker: View {
     }
 
     /// Swipe down on the header to close, like a system sheet.
+    /// Measured in global coordinates: the header moves with the panel, so in its own (local)
+    /// coordinates every offset change would alter the translation and make the panel jitter.
     private var swipeDown: some Gesture {
-        DragGesture(minimumDistance: 10)
+        DragGesture(minimumDistance: 10, coordinateSpace: .global)
             .onChanged { value in
                 dragOffset = max(value.translation.height, 0)
             }
